@@ -1,6 +1,6 @@
 
 import dotenv
-
+import tiktoken
 import os
 from groq import Groq
 dotenv.load_dotenv()
@@ -42,11 +42,13 @@ class chatBot:
             return reponse_text
         
         def chat(self):
-             while True:
+            encoding=tiktoken.get_encoding('cl100k_base')
+            while True:
                 user=input("ask your question \n").strip().lower()
                 if (user=='q'):
                     print("good bye")
                     break
+                print(encoding.encode(user))
                 bot=self.answer(user)
                 print(bot)
 
