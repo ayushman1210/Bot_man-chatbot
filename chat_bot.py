@@ -10,13 +10,6 @@ if not api_key:
     raise RuntimeError("Groq_api is not set")
 
 client = Groq(api_key=api_key)
-
-
-
-
-
-total_token=0
-
 class chatBot:
         def __init__(self):
             self.llm=Groq(api_key=api_key)
@@ -27,6 +20,8 @@ class chatBot:
             give short and helpful messages'''
 }]
             self.total_token=0
+            self.input_token=0
+            self.output_token=0
 
         def answer(self,message):
             self.messages.append({
@@ -41,11 +36,14 @@ class chatBot:
                 "role": "assistant",
                 "content": reponse_text})
             self.total_token+=completion.usage.total_tokens 
+            self.input_token+=completion.usage.prompt_tokens
+            self.output_token+=completion.usage.completion_tokens
+
             return reponse_text
         
         def chat(self):
              while True:
-                user=input("ask your question").strip().lower()
+                user=input("ask your question \n").strip().lower()
                 if (user=='q'):
                     print("good bye")
                     break
@@ -56,7 +54,12 @@ class chatBot:
             print(self.total_token)
             for message in self.messages:
                 print(message)
-            print(self.total_token)    
+            print(self.total_token)
+            print(self.input_token)   
+            print(self.output_token)   
+
+            print((self.input_token*0.4+self.output_token*0.5)/1000000)
+
     
 
 
