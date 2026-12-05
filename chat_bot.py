@@ -11,48 +11,63 @@ if not api_key:
 
 client = Groq(api_key=api_key)
 
-messages=[{
-        "role": 'system',
-        "content": '''you are proffesional assistant and your name is Bot-MAN.
-            introduce in the first message.
-            give short and helpful messages'''
-}]
+
 
 
 
 total_token=0
 
-def answer(message):
-    global total_token
-    messages.append({
+class chatBot:
+        def __init__(self):
+            self.llm=Groq(api_key=api_key)
+            self.messages=[{
+        "role": 'system',
+        "content": '''you are proffesional assistant and your name is Bot-MAN.
+            introduce in the first message.
+            give short and helpful messages'''
+}]
+            self.total_token=0
+
+        def answer(self,message):
+            self.messages.append({
             "role": "user",
             "content": message})
     
-    completion = client.chat.completions.create(
-    model="openai/gpt-oss-120b",messages=messages)
+            completion = client.chat.completions.create(
+            model="openai/gpt-oss-120b",messages=self.messages)
 
-    reponse_text=completion.choices[0].message.content
-    messages.append({
+            reponse_text=completion.choices[0].message.content
+            self.messages.append({
                 "role": "assistant",
                 "content": reponse_text})
-    total_token=total_token+completion.usage.total_tokens 
-    return reponse_text
+            self.total_token+=completion.usage.total_tokens 
+            return reponse_text
+        
+        def chat(self):
+             while True:
+                user=input("ask your question").strip().lower()
+                if (user=='q'):
+                    print("good bye")
+                    break
+                bot=self.answer(user)
+                print(bot)
+
+        def report(self):
+            print(self.total_token)
+            for message in self.messages:
+                print(message)
+            print(self.total_token)    
+    
 
 
 
-def chat():
-    while True:
-            user=input("ask your question").strip().lower()
-            if (user=='q'):
-                print("good bye")
-                break
-            bot=answer(user)
-            print(bot)
+
+
 
 def main():
-    chat()
-    print(total_token)
-
+    bot=chatBot()
+    bot.chat()
+    bot.report()
 
 
 if __name__ == "__main__":
