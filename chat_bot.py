@@ -29,12 +29,17 @@ class chatBot:
             "content": message})
     
             completion = client.chat.completions.create(
-            model="openai/gpt-oss-120b",messages=self.messages)
+            model="openai/gpt-oss-120b",messages=self.messages,stream=True)
 
             reponse_text=completion.choices[0].message.content
+            # we can also used that it response the chunks as as per generation 
             self.messages.append({
                 "role": "assistant",
                 "content": reponse_text})
+
+       
+
+        
             self.total_token+=completion.usage.total_tokens 
             self.input_token+=completion.usage.prompt_tokens
             self.output_token+=completion.usage.completion_tokens
@@ -43,6 +48,7 @@ class chatBot:
         
         def chat(self):
             encoding=tiktoken.get_encoding('cl100k_base')
+            # to check the token of any of the models we use transformer Autotokenizer.premodel to get the tokens  
             while True:
                 user=input("ask your question \n").strip().lower()
                 if (user=='q'):
