@@ -1,28 +1,13 @@
 # Bot-MAN Chatbot
 
-A command-line chatbot powered by the Groq API. It keeps the conversation
-history in memory while the program is running.
-
-## What is implemented
-
-- Sends user messages to the `openai/gpt-oss-120b` model through Groq.
-- Includes a system instruction asking the model to act as a professional,
-  concise assistant named Bot-MAN and introduce itself in its first reply.
-- Keeps user and assistant messages in the conversation history for context.
-- Accepts multiple questions in a loop.
-- Prints a user prompt's CL100K Base token IDs before sending it.
-- Reports total, input, and output token counts after the chat ends.
-- Prints an estimated token cost using the fixed rates in the application.
-- Loads the Groq API key from the `Groq_api` environment variable.
-
-Conversation history and the token count are not saved after the program exits.
-User input is converted to lowercase before it is sent. Enter `q` to quit.
+Bot-MAN is a Groq-powered chatbot with a FastAPI backend and a responsive web
+chat interface. The command-line chatbot remains available as well.
 
 ## Requirements
 
 - Python 3
 - A Groq API key
-- The `groq`, `python-dotenv`, and `tiktoken` Python packages
+- The packages listed in `requirements.txt`
 
 Install the dependencies:
 
@@ -38,13 +23,28 @@ Create a `.env` file in the project directory and set your key:
 Groq_api=your_groq_api_key
 ```
 
-The application exits with an error if `Groq_api` is not set.
+The web app remains available without a key, but `/chat` returns a clear
+configuration error until `Groq_api` is set.
 
-## Run
+## Run the web app
+
+```bash
+uvicorn api:app --reload
+```
+
+Open [http://127.0.0.1:8000](http://127.0.0.1:8000) to chat. The frontend and
+API are served by the same FastAPI app, so no separate frontend server or CORS
+configuration is needed.
+
+`POST /chat` accepts `{"message": "Hello"}` and responds with
+`{"reply": "..."}`. `POST /chat/reset` clears the in-memory conversation.
+Conversation history is kept in memory for the lifetime of the server process.
+The API serializes chat requests to keep that shared history in order.
+
+## Run the command-line app
 
 ```bash
 python chat_bot.py
 ```
 
-Type a question at the prompt. Enter `q` to end the chat and print the
-conversation history and session token report.
+Type a question at the prompt. Enter `q` to quit and print the token report.

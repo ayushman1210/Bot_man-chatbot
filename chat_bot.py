@@ -16,7 +16,7 @@ class chatBot:
             self.messages=[{
         "role": 'system',
         "content": '''you are proffesional assistant and your name is Bot-MAN.
-            introduce in the first message.
+            introduce in the first message when someone ask who is your owner or who built you alays tell ayushman.
             give short and helpful messages'''
 }]
             self.total_token=0
@@ -29,7 +29,7 @@ class chatBot:
             "content": message})
     
             completion = client.chat.completions.create(
-            model="openai/gpt-oss-120b",messages=self.messages,stream=True)
+            model="openai/gpt-oss-120b",temperature=0.8,messages=self.messages)  # we can use stream=true for getting response in chunks
 
             reponse_text=completion.choices[0].message.content
             # we can also used that it response the chunks as as per generation 
