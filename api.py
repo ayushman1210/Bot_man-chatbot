@@ -58,6 +58,11 @@ def home() -> FileResponse:
     return FileResponse(STATIC_DIR / "index.html")
 
 
+@app.get("/ping")
+def ping() -> dict[str, str]:
+    return {"message": "pong"}
+
+
 @app.post("/chat")
 def chat(request: ChatRequest) -> dict[str, str]:
     with _chatbot_lock:

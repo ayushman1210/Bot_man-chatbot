@@ -1,0 +1,20 @@
+name: Ping Render service
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Request the Render ping endpoint
+        env:
+          RENDER_PING_URL: ${{ secrets.RENDER_PING_URL }}
+        run: |
+          if [ -z "$RENDER_PING_URL" ]; then
+            echo "::error::Set the RENDER_PING_URL repository secret to the deployed /ping URL."
+            exit 1
+          fi
+          curl --fail --silent --show-error --max-time 20 "$RENDER_PING_URL"

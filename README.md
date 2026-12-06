@@ -38,8 +38,14 @@ configuration is needed.
 
 `POST /chat` accepts `{"message": "Hello"}` and responds with
 `{"reply": "..."}`. `POST /chat/reset` clears the in-memory conversation.
-Conversation history is kept in memory for the lifetime of the server process.
-The API serializes chat requests to keep that shared history in order.
+`GET /ping` returns `{"message": "pong"}`. The `Ping Render service` GitHub
+Actions workflow requests this endpoint every 10 minutes. Set the repository
+Actions secret `RENDER_PING_URL` to the full deployed URL, such as
+`https://your-service.onrender.com/ping`. Scheduled workflows can be delayed by
+GitHub, so this may not prevent Render from spinning down in every case.
+Recent conversations are listed in the sidebar and saved in the browser's
+local storage. Chat context is kept separately for each conversation in memory
+for the lifetime of the server process.
 
 ## Run the command-line app
 

@@ -107,15 +107,16 @@ async function sendMessage(message) {
   }
   conversation.messages.push({ role: "user", content: message });
   conversation.updatedAt = Date.now();
-  saveConversations();
   renderHistory();
 
   const pending = addMessage("assistant", "", { loading: true });
   sendButton.disabled = true;
   newChatButton.disabled = true;
   input.disabled = true;
+  renderHistory();
 
   try {
+    saveConversations();
     const response = await fetch("/chat", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
